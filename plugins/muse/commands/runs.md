@@ -5,9 +5,9 @@ disable-model-invocation: true
 allowed-tools: Bash(node:*)
 ---
 
-!`node "${CLAUDE_PLUGIN_ROOT}/scripts/muse-bridge.mjs" runs --args-stdin <<'MUSE_CC_ARGS'
+!`node "${CLAUDE_PLUGIN_ROOT}/scripts/muse-bridge.mjs" runs --args-stdin <<'MUSE_CC_ARGS_EOF_9f4c2a7e'
 $ARGUMENTS
-MUSE_CC_ARGS
+MUSE_CC_ARGS_EOF_9f4c2a7e
 `
 
 If the user did not pass a run ID:

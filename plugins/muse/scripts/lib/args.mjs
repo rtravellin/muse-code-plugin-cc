@@ -89,18 +89,26 @@ export function parseArgs(argv, config = {}) {
   return { options, positionals, unknown };
 }
 
-// A backslash escapes a quote only inside a word (it\'s, \"hi\"). Before
-// whitespace or the end of input it ends a value instead, as in
-// "C:\My Pictures\" or C:\repo\, so it is kept and the quote still closes.
-function isEscapable(characters, index) {
+// Outside quotes a backslash escapes a quote (it\'s, \"hi\"). Inside a quoted
+// value it escapes the closing quote only within a word; before whitespace or
+// the end of input it ends the value instead, as in "C:\My Pictures\", so it is
+// kept and the quote still closes. A backslash before anything else (C:\repo\,
+// \\server\share, \d+) is always kept.
+function isEscapable(characters, index, quote) {
   const next = characters[index + 1];
+  if (next !== "'" && next !== "\"") {
+    return false;
+  }
+  if (!quote || next !== quote) {
+    return true;
+  }
   const after = characters[index + 2];
-  return (next === "'" || next === "\"") && after !== undefined && !/\s/.test(after);
+  return after !== undefined && !/\s/.test(after);
 }
 
 /**
  * Split a slash command's $ARGUMENTS string. A backslash is kept everywhere
- * except before a quote inside a word, so Windows paths (C:\Users\...,
+ * except where it escapes a quote (see isEscapable), so Windows paths (C:\Users\...,
  * \\server\share, C:\repo\) and prompt text like \d+ arrive intact.
  */
 export function splitRawArgumentString(raw) {
@@ -112,7 +120,7 @@ export function splitRawArgumentString(raw) {
   for (let index = 0; index < characters.length; index += 1) {
     const character = characters[index];
 
-    if (character === "\\" && isEscapable(characters, index)) {
+    if (character === "\\" && isEscapable(characters, index, quote)) {
       current += characters[index + 1];
       index += 1;
       continue;

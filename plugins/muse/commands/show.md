@@ -5,9 +5,9 @@ disable-model-invocation: true
 allowed-tools: Bash(node:*)
 ---
 
-!`node "${CLAUDE_PLUGIN_ROOT}/scripts/muse-bridge.mjs" show --args-stdin <<'MUSE_CC_ARGS'
+!`node "${CLAUDE_PLUGIN_ROOT}/scripts/muse-bridge.mjs" show --args-stdin <<'MUSE_CC_ARGS_EOF_9f4c2a7e'
 $ARGUMENTS
-MUSE_CC_ARGS
+MUSE_CC_ARGS_EOF_9f4c2a7e
 `
 
 Present the full command output to the user. Do not summarize or condense it. Preserve all details including:

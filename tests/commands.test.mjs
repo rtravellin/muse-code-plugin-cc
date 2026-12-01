@@ -198,7 +198,7 @@ test("commands pass $ARGUMENTS to the bridge through a quoted heredoc, never ins
   // Inside "..." bash expands $ and backticks, drops the user's quotes and
   // breaks on a trailing backslash; '...' breaks on an apostrophe. A quoted
   // heredoc leaves the text alone, and the bridge reads it with --args-stdin.
-  const heredoc = /--args-stdin <<'MUSE_CC_ARGS'\r?\n\$ARGUMENTS\r?\nMUSE_CC_ARGS/;
+  const heredoc = /--args-stdin <<'MUSE_CC_ARGS_EOF_9f4c2a7e'\r?\n\$ARGUMENTS\r?\nMUSE_CC_ARGS_EOF_9f4c2a7e/;
   for (const name of ["critique", "review", "runs", "show", "stop", "sync-skills", "transfer"]) {
     const command = read(`commands/${name}.md`);
     assert.doesNotMatch(command, /"\$ARGUMENTS"/, name);

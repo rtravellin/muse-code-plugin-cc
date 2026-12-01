@@ -70,3 +70,9 @@ test("splitRawArgumentString keeps a backslash that ends a value", () => {
   assert.deepEqual(splitRawArgumentString(`--cwd ${repo}`), ["--cwd", repo]);
   assert.deepEqual(splitRawArgumentString(`--cwd "${repo}"`), ["--cwd", repo]);
 });
+
+test("splitRawArgumentString escapes a quoted pair outside quotes before more words", () => {
+  assert.deepEqual(splitRawArgumentString(String.raw`focus on \"hi\" handling`), ["focus", "on", `"hi"`, "handling"]);
+  assert.deepEqual(splitRawArgumentString(String.raw`focus on \"hi\"`), ["focus", "on", `"hi"`]);
+  assert.deepEqual(splitRawArgumentString(String.raw`say it\'s fine`), ["say", "it's", "fine"]);
+});
