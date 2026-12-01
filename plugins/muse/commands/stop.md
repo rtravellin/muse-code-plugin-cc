@@ -5,7 +5,10 @@ disable-model-invocation: true
 allowed-tools: Bash(node:*)
 ---
 
-!`node "${CLAUDE_PLUGIN_ROOT}/scripts/muse-bridge.mjs" stop "$ARGUMENTS"`
+!`node "${CLAUDE_PLUGIN_ROOT}/scripts/muse-bridge.mjs" stop --args-stdin <<'MUSE_CC_ARGS_EOF_9f4c2a7e'
+$ARGUMENTS
+MUSE_CC_ARGS_EOF_9f4c2a7e
+`
 
 Present the command output to the user and stop there. The user cancelled the run, so:
 - Do not start, restart, or resume a Muse run.
